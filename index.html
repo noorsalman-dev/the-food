@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101310">
+  <title>Switchboard — voice &amp; automation</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body><main class="shell">
+  <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">⌁</span>Switchboard</div><a class="top-link" href="the%20main.html">← Back to the recipes</a></header>
+  <section aria-labelledby="page-title"><div class="eyebrow">Your voice-first assistant</div><h1 id="page-title">Make your routine<br>work for you.</h1><p class="intro">Try text and voice commands, then schedule spoken reminders. Automations are saved on this device and run while this page stays open.</p><div class="badge"><span class="dot" aria-hidden="true"></span><span>Browser prototype · Android not connected</span></div></section>
+  <div class="grid"><div class="column">
+    <section class="card" aria-labelledby="command-heading"><div class="card-head"><div><h2 id="command-heading">Talk to Switchboard</h2><p class="sub">Try “what time is it?” or “remind me in 10 minutes to check the oven.”</p></div><span class="tag">Text + voice</span></div>
+      <div class="status" role="note"><strong>Phone controls need an Android companion</strong>This website cannot access your phone’s flashlight, settings, or apps. Those controls are not connected yet.</div>
+      <form id="command-form" class="command-form"><label class="sr-only" for="command-input">Type a command</label><input class="field" id="command-input" maxlength="240" autocomplete="off" placeholder="Type a command…"><button class="btn btn-primary" type="submit">Send</button></form>
+      <button class="btn btn-voice" id="voice-button" type="button">🎙️ &nbsp; Speak a command</button><p class="reply" id="command-reply" aria-live="polite"></p>
+      <div class="features"><div class="feature"><strong>🔊 Spoken replies</strong><span>Read answers aloud using your browser.</span></div><div class="feature"><strong>⏰ Local reminders</strong><span>Runs while this page is open.</span></div></div>
+    </section>
+    <section class="card" aria-labelledby="automation-heading"><div class="card-head"><div><h2 id="automation-heading">Automations</h2><p class="sub">Schedule a spoken message daily or on an interval.</p></div><span class="tag">Saved here</span></div>
+      <form id="automation-form" class="automation-form"><div class="wide"><label for="auto-message">What should I say?</label><input class="field" id="auto-message" required maxlength="120" placeholder="e.g. Take a water break" value="Take a moment to stretch"></div>
+        <div><label for="auto-type">Repeat</label><select class="field" id="auto-type"><option value="daily">Every day</option><option value="interval">On an interval</option></select></div>
+        <div id="daily-wrap"><label for="auto-time">At this time</label><input class="field" id="auto-time" type="time" value="09:00"></div>
+        <div id="interval-wrap" hidden><label for="auto-interval">Every (minutes)</label><input class="field" id="auto-interval" type="number" min="5" max="720" value="30"></div>
+        <button class="btn btn-primary wide" type="submit">＋ &nbsp;Save automation</button></form>
+      <div class="automation-list" id="automation-list" aria-live="polite"></div><p class="sub">Keep this tab open. Background and closed-tab alarms require an installed mobile app.</p>
+    </section>
+  </div><aside class="column">
+    <section class="card" aria-labelledby="device-heading"><div class="card-head"><div><h2 id="device-heading">Android device</h2><p class="sub">Secure pairing is not configured</p></div><span class="tag">Not paired</span></div>
+      <div class="status"><strong>No Android companion found</strong>Install and pair a companion app to enable phone controls. Pairing must require your approval and Android permissions.</div>
+      <div class="privacy"><strong>Privacy by default</strong><br>Your commands and automations stay in this browser. This prototype doesn’t send them to an AI service or request an API key.</div>
+    </section>
+    <section class="card" aria-labelledby="history-heading"><div class="card-head"><div><h2 id="history-heading">Recent activity</h2><p class="sub">Events on this device</p></div><button class="icon-btn" id="clear-history" type="button" aria-label="Clear activity">Clear</button></div><div class="history" id="history-list"></div></section>
+  </aside></div>
+  <footer>Prototype, not a remote-access tool. <a href="README.md">Setup and safety notes</a></footer>
+</main></body></html>
